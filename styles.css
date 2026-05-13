@@ -3,6 +3,68 @@ include numbers from 1-0
 +*-/= 
 */
 
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  display: flex;
+  height: 100vh;
+  justify-content: center;
+  align-items: center;
+}
+
 h1 {
-  color: red;
+  color: blue;
+  justify-self: center;
+}
+
+.calc {
+  display: flex;
+  flex-wrap: wrap;
+  height: 80vh;
+  width: 70vw;
+  gap: 0;
+}
+
+.screen {
+  border: 9px black solid;
+  background-color: white;
+  height: 70px;
+  text-align: center;
+  font-size: 45px;
+}
+
+.numbers {
+  display: flex;
+  flex-wrap: wrap;
+  flex: 0 0 80%;
+}
+
+.operands {
+  display: flex;
+  flex-wrap: wrap;
+  flex: 0 0 20%;
+}
+
+.number,
+.clear,
+.decimal {
+  background-color: aliceblue;
+  flex: 0 0 33.3333%;
+}
+.operand {
+  flex: 0 0 100%;
+}
+
+.clear {
+  background-color: orange;
+}
+.operand,
+.equals {
+  border: solid purple;
+  background-color: grey;
+  flex-grow: 100;
 }
