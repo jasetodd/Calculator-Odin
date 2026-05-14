@@ -70,20 +70,9 @@ clear.addEventListener("click", () => {
 });
 
 document.addEventListener("keydown", (e) => {
-  if (
-    e.key == "1" ||
-    e.key == "2" ||
-    e.key == "3" ||
-    e.key == "4" ||
-    e.key == "5" ||
-    e.key == "6" ||
-    e.key == "7" ||
-    e.key == "8" ||
-    e.key == "9" ||
-    e.key == "0"
-  ) {
+  if ("0123456789".includes(e.key)) {
     screenNum({ target: { textContent: e.key } });
-  } else if (e.key == "+" || e.key == "-" || e.key == "*" || e.key == "/") {
+  } else if ("+-*/".includes(e.key)) {
     operatorFunc({ target: { textContent: e.key } });
   } else if (e.key == "Enter") {
     const result = operate(Number(a), Number(b), operator);
@@ -97,7 +86,7 @@ document.addEventListener("keydown", (e) => {
   } else if (e.key == ".") {
     addDecimal();
   } else if (e.key == "Backspace") {
-    if (!enteringB || b === "") {
+    if (!enteringB) {
       a = a.slice(0, -1);
       screen.textContent = a || "0";
     } else {
